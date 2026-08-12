@@ -23,17 +23,17 @@ A pretty simple mod made in SCP: CB 1.3.12 made by the SCP-CB Community Preserva
   Apyr
 
 ## Listed Events (some may be planned and not finished yet)
-* ~~Spawn 096~~ (Safe: 1 in 30, Euclid: 1 in 40, Keter: none)
+* ~~Spawn 096~~ (Easy: 1 in 15, Normal: 1 in 10, Hard: 1 in 5) if PermaDeath, then don't run
 
-* Fake death (1 in 5)
+* Fake death (Easy: 1 in 25, Normal: 1 in 15, Hard: 1 in 10) if PermaDeath, then don't run
 
-* Australia (flip camera upside down) (60 sec)
+* Australia (flip camera upside down) (1 in 3) (30 sec)
 
-* ~~Inverted controls~~ (1 in 3)
+* ~~Inverted controls~~ (1 in 3) (30 sec)
 
 * Lights out (30 sec)
 
-* Death (Safe: 1 in 20, Euclid: 1 in 40, Keter: none)
+* Death (Easy: 1 in 25, Normal: 1 in 15, Hard: 1 in 10) if PermaDeath, then don't run
 
 * Unfair and fair 173 (moves when you are not looking, but its slow) (15 sec)
 
@@ -47,11 +47,11 @@ A pretty simple mod made in SCP: CB 1.3.12 made by the SCP-CB Community Preserva
 
 * No target (1 in 30) (60 sec)
 
-* Fully Healed (Safe: 1 in 20, Euclid: 1 in 40, Keter: none)
+* Fully Healed (Easy: 1 in 25, Normal: 1 in 15, Hard: 1 in 10) if PermaDeath, then don't run
 
-* Spawn 106 (1 in 10)
+* Spawn 106 (1 in 15)
 
-* Giant HUD
+* Giant HUD (1 in 3) (30 sec)
 
 * Spinning NPCs (30 sec)
 
