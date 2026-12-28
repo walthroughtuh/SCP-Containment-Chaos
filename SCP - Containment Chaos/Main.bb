@@ -506,6 +506,10 @@ Global InfiniteStamina% = False
 Global NVBlink%
 Global IsNVGBlinking% = False
 
+;chaos events -------------------------------------------------------------------------------------------------------
+
+Include "ChaosEvents.bb"
+
 ;[End block]
 
 
@@ -8318,6 +8322,8 @@ Include "LoadAllSounds.bb"
 Function LoadEntities()
 	CatchErrors("Uncaught (LoadEntities)")
 	DrawLoading(0)
+	
+	ChaosTimerSet = 70*(10*(SelectedDifficulty\otherFactors + 1))
 	
 	Local i%
 	
