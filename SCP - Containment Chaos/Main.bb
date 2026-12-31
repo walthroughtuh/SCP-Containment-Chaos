@@ -3395,6 +3395,7 @@ While IsRunning
 				UpdateParticles_Devil()
 				UpdateParticles_Time# = UpdateParticles_Time# - 1
 			EndIf
+			UpdateChaosEvents()
 		EndIf
 		
 		If InfiniteStamina% Then Stamina = Min(100, Stamina + (100.0-Stamina)*0.01*FPSfactor)
@@ -7408,6 +7409,16 @@ Function DrawHUD()
 	Else
 		DrawImage SprintIcon, x - 50 * HUDScale, y
 	EndIf
+	
+	y = HUDEndY - 135 * HUDScale
+	DrawBar(TimerMeterIMG, x, y, width, 1 - (ChaosTimerSet - ChaosTimer) / ChaosTimerSet)
+	Color 0, 0, 0
+	Rect(x - 50 * HUDScale, y, 30 * HUDScale, 30 * HUDScale)
+	
+	Color 255, 255, 255
+	Rect(x - 50 * HUDScale - 1, y - 1, 30 * HUDScale + 2, 30 * HUDScale + 2, False)
+	
+	DrawImage TimerIcon, x - 50 * HUDScale, y
 
 	If DebugHUD Then
 		Color 255, 255, 255
@@ -8325,7 +8336,7 @@ Function LoadEntities()
 	CatchErrors("Uncaught (LoadEntities)")
 	DrawLoading(0)
 	
-	ChaosTimerSet = 70*(10*(SelectedDifficulty\otherFactors + 1))
+	ChaosTimerSet = 70*(30/(SelectedDifficulty\otherFactors + 1))
 	
 	Local i%
 	
@@ -9066,6 +9077,7 @@ Function InitNewGame()
 	DropSpeed = 0
 	
 	PrevTime = MilliSecs()
+	ChaosTimer = 70*(30/(SelectedDifficulty\otherFactors + 1))
 	CatchErrors("InitNewGame")
 End Function
 

@@ -49,6 +49,12 @@ Function SaveGame(file$)
 	WriteFloat f, StaminaEffect
 	WriteFloat f, StaminaEffectTimer
 	
+	WriteFloat f, ChaosTimer
+	For ce.ChaosEvent = Each ChaosEvent
+		WriteByte f, ce\SelectedEvent
+		WriteFloat f, ce\CurrentEventTimer
+	Next
+	
 	WriteFloat f, EyeStuck	
 	WriteFloat f, EyeIrritation
 	
@@ -538,6 +544,12 @@ Function LoadGame(file$)
 	Stamina = ReadFloat(f)
 	StaminaEffect = ReadFloat(f)	
 	StaminaEffectTimer = ReadFloat(f)	
+	
+	ChaosTimer = ReadFloat(f)
+	For ce.ChaosEvent = Each ChaosEvent
+		ce\SelectedEvent = ReadByte(f)
+		ce\CurrentEventTimer = ReadFloat(f)
+	Next
 	
 	EyeStuck = ReadFloat(f)
 	EyeIrritation = ReadFloat(f)
@@ -1390,6 +1402,12 @@ Function LoadGameQuick(file$)
 	Stamina = ReadFloat(f)
 	StaminaEffect = ReadFloat(f)	
 	StaminaEffectTimer = ReadFloat(f)	
+	
+	ChaosTimer = ReadFloat(f)
+	For ce.ChaosEvent = Each ChaosEvent
+		ce\SelectedEvent = ReadByte(f)
+		ce\CurrentEventTimer = ReadFloat(f)
+	Next
 	
 	EyeStuck	= ReadFloat(f)
 	EyeIrritation= ReadFloat(f)

@@ -1250,7 +1250,7 @@ Function UpdateNPCs()
 				dist = EntityDistance(Collider, n\Collider)
 				
 				Select n\State
-					Case 0
+					Case 0, 6
 						;[Block]
 						If dist<8.0 Then
 							GiveAchievement(Achv096)
@@ -1286,7 +1286,7 @@ Function UpdateNPCs()
 							EndIf
 							;AnimateNPC(n, 1085,1412, 0.1) ;sitting
 							
-							If dist < (CameraFogFar * LightVolume) And Sees096Face(n) Then
+							If dist < (CameraFogFar * LightVolume) And Sees096Face(n) And n\State<>6 Then
 								PlaySound_Strict LoadTempSound("SFX\SCP\096\Triggered.ogg")
 								
 								CurrCameraZoom = 10

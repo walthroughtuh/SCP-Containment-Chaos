@@ -10,7 +10,7 @@ A pretty simple mod made in SCP: CB 1.3.12.5 made by the SCP-CB Community Preser
 
 * SCP-CB Community Preservation Project (https://store.steampowered.com/search/?publisher=SCP-CB%20Community%20Preservation%20Project)
 
-## Requirements:
+## Modding Requirements:
 
 * BlitzX3D (https://github.com/Team-X3D/BlitzX3D/releases)
 
@@ -27,13 +27,13 @@ A pretty simple mod made in SCP: CB 1.3.12.5 made by the SCP-CB Community Preser
   Apyr
 
 ## Listed Events (some may be planned and not finished yet)
-* ~~Spawn 096~~ (Easy: 1 in 15, Normal: 1 in 10, Hard: 1 in 5)
+* Spawn in 096 (120 sec)
 
 * Fake death (Easy: 1 in 25, Normal: 1 in 15, Hard: 1 in 10) if PermaDeath, then don't run
 
 * Australia (flip camera upside down) (1 in 3) (30 sec)
 
-* ~~Inverted controls~~ (1 in 3) (30 sec)
+* Inverted controls (1 in 3) (30 sec)
 
 * Lights out (30 sec)
 
@@ -45,9 +45,9 @@ A pretty simple mod made in SCP: CB 1.3.12.5 made by the SCP-CB Community Preser
 
 * Teleport to Pocket Dimension (1 in 25)
 
-* Teleport to start (1 in 25)
+* Teleport to start (1 in 50)
 
-* Battery refill
+* Battery refill (1 in 10)
 
 * No target (1 in 25) (60 sec)
 
@@ -65,30 +65,32 @@ A pretty simple mod made in SCP: CB 1.3.12.5 made by the SCP-CB Community Preser
 
 * JORGE (1 in 500) (120 sec)
 
-* SCP-173-J (120 sec)
+* Spawn in SCP-173-J (1 in 15) (120 sec)
 
 * High (30 sec)
 
-* Spawn in a hostile guard (1 in 10) (30 sec)
+* Spawn in a hostile guard (1 in 25) (30 sec)
 
-* Spawn in SCP-2536 (1 in 5)
+* Spawn in SCP-2536 (1 in 25)
 
-* Spawn in a SCP-008-1 instance
+* Spawn in a SCP-008-1 instance (1 in 20)
 
-* Spawn in a single MTF unit (1 in 10) (30 sec)
+* Spawn in a SCP-049-2 instance (1 in 5)
 
-* Spawn in SCP-049 (120 sec)
+* Spawn in an NTF unit (1 in 25) (30 sec)
+
+* Spawn in SCP-049 (1 in 5) (120 sec)
 
 * Spawn in SCP-966 (240 sec)
 
-* Spawn in SCP-999
+* Spawn in SCP-999 (1 in 30)
 
-* Spawn in a SCP-1499-1 instance
+* Spawn in a SCP-1499-1 instance (1 in 15)
 
-* Spawn in a Chaos Insurgent (30 sec)
+* Spawn in a Chaos Insurgent (1 in 25) (30 sec)
 
-* Teleport to a random SCP's containment chamber in the player's current zone
+* Teleport to a random SCP's containment chamber in the player's current zone (1 in 25)
 
 * Give a gift to the player (1 in 25)
 
-* Unable to save you game (30 sec)
+* Disable saving (1 in 3) (30 sec)
