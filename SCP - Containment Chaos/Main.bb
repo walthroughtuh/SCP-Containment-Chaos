@@ -2180,11 +2180,13 @@ Global PauseMenuIMG% = 0
 
 Global SprintIcon% = 0
 Global BlinkIcon% = 0
+Global TimerIcon% = 0
 Global CrouchIcon% = 0
 Global HandIcon% = 0
 Global HandIcon2% = 0
 
 Global StaminaMeterIMG% = 0
+Global TimerMeterIMG% = 0
 
 Global Panel294 = 0, Using294%, Input294$
 
@@ -8335,11 +8337,13 @@ Function LoadEntities()
 	
 	If SprintIcon = 0 Then SprintIcon% = LoadImageHUDScaled("GFX\sprinticon.png")
 	If BlinkIcon = 0 Then BlinkIcon% = LoadImageHUDScaled("GFX\blinkicon.png")
+	If TimerIcon = 0 Then TimerIcon% = LoadImageHUDScaled("GFX\TimerIcon.png")
 	If CrouchIcon = 0 Then CrouchIcon% = LoadImageHUDScaled("GFX\sneakicon.png")
 	If HandIcon = 0 Then HandIcon% = LoadImageHUDScaled("GFX\handsymbol.png")
 	If HandIcon2 = 0 Then HandIcon2% = LoadImageHUDScaled("GFX\handsymbol2.png")
 
 	If StaminaMeterIMG = 0 Then StaminaMeterIMG% = LoadImageHUDScaled("GFX\staminameter.png")
+	If TimerMeterIMG = 0 Then TimerMeterIMG% = LoadImageHUDScaled("GFX\TimerMeter.png")
 
 	If Panel294 = 0 Then Panel294 = LoadImageHUDScaled("GFX\294panel.jpg")
 

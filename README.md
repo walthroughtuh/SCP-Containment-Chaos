@@ -61,18 +61,30 @@ A pretty simple mod made in SCP: CB 1.3.12 made by the SCP-CB Community Preserva
 
 * JORGE (1 in 500) (120 sec)
 
-* SCP-173-J (60 sec)
+* SCP-173-J (120 sec)
 
 * High (30 sec)
 
 * Spawn in a hostile guard (1 in 10) (30 sec)
 
-* Spawn in SCP-2536
+* Spawn in SCP-2536 (1 in 5)
 
-* Spawn in a SCP-008-1 Instance
+* Spawn in a SCP-008-1 instance
 
 * Spawn in a single MTF unit (1 in 10) (30 sec)
 
+* Spawn in SCP-049 (120 sec)
 
+* Spawn in SCP-966 (240 sec)
 
+* Spawn in SCP-999
 
+* Spawn in a SCP-1499-1 instance
+
+* Spawn in a Chaos Insurgent (30 sec)
+
+* Teleport to a random SCP's containment chamber in the player's current zone
+
+* Give a gift to the player (1 in 25)
+
+* Unable to save you game (30 sec)
