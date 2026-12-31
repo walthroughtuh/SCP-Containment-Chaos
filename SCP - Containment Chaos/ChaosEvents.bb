@@ -47,7 +47,7 @@ Function UpdateChaosEvents()
 			If e\EventID = temp Then ;Check if the current event's ID matches temp
 				If e\EventChance > 1 Then ;Check if the event's chance is higher than 1
 					If Rand(1,e\EventChance) = 1 And e\SelectedEvent <> True Then e\SelectedEvent = True : PlaySound_Strict(RadioBuzz) : ChaosTimer = ChaosTimerSet
-					;If random of 1 to the event amount is equal to 1 and if it's not selected then change SelectedEvent to true and set the chaos timer to its set amount.
+					;If a random value between 1 and the event amount is equal to 1 and if it's not selected then change SelectedEvent to true and set the chaos timer to its set amount.
 				ElseIf e\SelectedEvent <> True Then ;Initialize the event if the event chance equals 1 or lower and if the event is not selected yet
 					e\SelectedEvent = True ;Change SelectedEvent to true
 					PlaySound_Strict(RadioBuzz)
