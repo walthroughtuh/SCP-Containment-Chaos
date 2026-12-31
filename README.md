@@ -23,7 +23,7 @@ A pretty simple mod made in SCP: CB 1.3.12 made by the SCP-CB Community Preserva
   Apyr
 
 ## Listed Events (some may be planned and not finished yet)
-* ~~Spawn 096~~ (Easy: 1 in 15, Normal: 1 in 10, Hard: 1 in 5) if PermaDeath, then don't run
+* ~~Spawn 096~~ (Easy: 1 in 15, Normal: 1 in 10, Hard: 1 in 5)
 
 * Fake death (Easy: 1 in 25, Normal: 1 in 15, Hard: 1 in 10) if PermaDeath, then don't run
 
@@ -39,22 +39,40 @@ A pretty simple mod made in SCP: CB 1.3.12 made by the SCP-CB Community Preserva
 
 * Speeded NPCs (1 in 10)
 
-* Teleport to Pocket Dimension (1 in 10)
+* Teleport to Pocket Dimension (1 in 25)
 
-* Teleport to start (1 in 10)
+* Teleport to start (1 in 25)
 
-* Refill of batteries
+* Battery refill
 
-* No target (1 in 30) (60 sec)
+* No target (1 in 25) (60 sec)
 
-* Fully Healed (Easy: 1 in 25, Normal: 1 in 15, Hard: 1 in 10) if PermaDeath, then don't run
+* Heal Player (Easy: 1 in 10, Normal: 1 in 20, Hard: 1 in 30) if PermaDeath, then don't run
 
-* Spawn 106 (1 in 15)
+* Damage Player (Easy: 1 in 10, Normal: 1 in 20, Hard: 1 in 30) if PermaDeath, then don't run
+
+* Spawn in SCP-106 (1 in 15)
 
 * Giant HUD (1 in 3) (30 sec)
 
 * Spinning NPCs (30 sec)
 
 * Open every door the player is closest to (15 sec)
+
+* JORGE (1 in 500) (120 sec)
+
+* SCP-173-J (60 sec)
+
+* High (30 sec)
+
+* Spawn in a hostile guard (1 in 10) (30 sec)
+
+* Spawn in SCP-2536
+
+* Spawn in a SCP-008-1 Instance
+
+* Spawn in a single MTF unit (1 in 10) (30 sec)
+
+
 
 
