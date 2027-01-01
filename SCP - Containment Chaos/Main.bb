@@ -3486,6 +3486,8 @@ While IsRunning
 			LightBlink = Max(LightBlink - (FPSfactor / 35.0), 0)
 			If LightBlink > 0 Then darkA = Min(Max(darkA, LightBlink * Rnd(0.3, 0.8)), 1.0)
 			
+			If ChaosVars[LightsOutEvent\EventID]<>False Then darkA=1.0
+			
 			If Using294 Then darkA=1.0
 			
 			If (Not WearingNightVision) Then darkA = Max((1.0-SecondaryLightOn)*0.9, darkA)

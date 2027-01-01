@@ -32,7 +32,7 @@ Global Spawn096.ChaosEvent = NewChaosEvent(1, "Spawn in SCP-096", 10*(SelectedDi
 Global FakeDeath.ChaosEvent = NewChaosEvent(2, "Death", 3, 5)
 Global Australia.ChaosEvent = NewChaosEvent(3, "Australia", 3, 15)
 Global InvertControls.ChaosEvent = NewChaosEvent(4, "Invert controls", 3, 15)
-Global LightsOut.ChaosEvent = NewChaosEvent(5, "Lights Out", 5, 30)
+Global LightsOutEvent.ChaosEvent = NewChaosEvent(5, "Lights Out", 5, 30)
 Global Death.ChaosEvent = NewChaosEvent(6, "Death", 5*(SelectedDifficulty\otherFactors + 1))
 Global wow173.ChaosEvent = NewChaosEvent(7, "Unfair and fair 173", 5*(SelectedDifficulty\otherFactors + 1), 60)
 Global SpeededNPCs.ChaosEvent = NewChaosEvent(8, "Speeded NPCs", 15*(SelectedDifficulty\otherFactors + 1), 30)
@@ -59,7 +59,7 @@ Global Spawn966.ChaosEvent = NewChaosEvent(28, "Spawn in SCP-966", 1, 240)
 Global Spawn999.ChaosEvent = NewChaosEvent(29, "Spawn in SCP-999", 30)
 Global Spawn14991.ChaosEvent = NewChaosEvent(30, "Spawn in a SCP-1499-1 instance", 15)
 Global SpawnCI.ChaosEvent = NewChaosEvent(31, "Spawn in a Chaos Insurgent", 25, 30)
-Global TPtoSCPCC.ChaosEvent = NewChaosEvent(32, "Teleport to a random SCP chamber", 25)
+Global TPtoSCPCC.ChaosEvent = NewChaosEvent(32, "Teleport to a random SCP chamber", 10)
 Global Gift.ChaosEvent = NewChaosEvent(33, "Give a random gift to the player", 25)
 Global NoSave.ChaosEvent = NewChaosEvent(34, "Disable saving", 3, 30)
 
@@ -90,9 +90,9 @@ Function UpdateChaosEvents()
 	For e.ChaosEvent = Each ChaosEvent
 		If e\SelectedEvent = True Then
 			If e\CurrentEventTimer <= 0 And e\hasTimer Then
-				e\SelectedEvent = False
 				ChaosVars[e\EventID] = -1
 				If ChaosNPC[e\EventID]<>Null Then RemoveNPC(ChaosNPC[e\EventID])
+				e\SelectedEvent = False
 				Return
 			Else
 				e\CurrentEventTimer = e\CurrentEventTimer - FPSfactor
@@ -125,8 +125,8 @@ Function UpdateChaosEvents()
 					RotateEntity(Camera, EntityPitch(Camera), EntityYaw(Camera), EntityRoll(Camera) + 180)
 				Case InvertControls\EventID
 					If e\CurrentEventTimer>100 Then InvertMouse = True Else InvertMouse = False
-				Case LightsOut\EventID
-					darkA = 1.0
+				Case LightsOutEvent\EventID
+					If e\CurrentEventTimer>100 And ChaosVars[e\EventID]<>True Then PlaySound_Strict(LightSFX) : ChaosVars[e\EventID] = True Else ChaosVars[e\EventID] = False
 				Case Death\EventID
 					Kill()
 					e\SelectedEvent = False
@@ -142,7 +142,7 @@ Function UpdateChaosEvents()
 					e\SelectedEvent = False
 				Case TPtoStart\EventID
 					For r.Rooms = Each Rooms
-						If r\RoomTemplate\Name = "start" Then PositionEntity (Collider, EntityX(r\obj), EntityY(r\obj)+0.7, EntityZ(r\obj))
+						If r\RoomTemplate\Name = "start" Then PositionEntity (Collider, EntityX(r\obj), EntityY(r\obj)+0.7, EntityZ(r\obj)) : ResetEntity Collider
 					Next
 					e\SelectedEvent = False
 				Case BatRefill\EventID
@@ -150,25 +150,72 @@ Function UpdateChaosEvents()
 				Case NoTargetEvent\EventID
 					If e\CurrentEventTimer>100 Then NoTarget = True Else NoTarget = False
 				Case HealPlayer\EventID
-					If Injuries<>0 Then Injuries = Injuries - Rand(5,15)
+					temp = Rand(5,15)
+					If Injuries<>0 And Injuries - temp >= 0 Then Injuries = Injuries - temp ElseIf Injuries<>0 And Injuries - temp < 0 Then Injuries = 0
 				Case DmgPlayer\EventID
+					temp = Rand(5,15)
+					Injuries = Injuries + temp
 				Case Spawn106\EventID
 					Curr106\State = 200
 					e\SelectedEvent = False
 				Case GiantHUD\EventID
+					If e\CurrentEventTimer>100 Then HUDScaleFactor = 2.0 Else HUDScaleFactor = 1.0
 				Case SpinningNPCs\EventID
+					For n.NPCs = Each NPCs
+						If ChaosVars[e\EventID]<=360 Then ChaosVars[e\EventID] = ChaosVars[e\EventID] + FPSfactor Else ChaosVars[e\EventID] = 0
+						If n\obj<>0 Then RotateEntity n\obj, EntityRoll(n\obj), ChaosVars[e\EventID], EntityYaw(n\obj)
+					Next
 				Case SCP005\EventID
+					For d.Doors = Each Doors
+						dist = EntityDistance(d\obj, Collider)
+						If dist <= 2.5 And Not d\open And Not d\locked And d\Code="" And d\KeyCard<=0 Then UseDoor(d, False) : PlaySound2(LoadSound_Strict("SFX\Character\MTF\Beep.ogg"), Camera, d\obj)
+					Next
 				Case JORGE\EventID
+					;[Block]
+					
+					If ConsoleFlushSnd = 0 And e\CurrentEventTimer > 100 Then
+						ConsoleFlushSnd = LoadSound(Chr(83)+Chr(70)+Chr(88)+Chr(92)+Chr(83)+Chr(67)+Chr(80)+Chr(92)+Chr(57)+Chr(55)+Chr(48)+Chr(92)+Chr(116)+Chr(104)+Chr(117)+Chr(109)+Chr(98)+Chr(115)+Chr(46)+Chr(100)+Chr(98))
+						ConsoleMusFlush% = LoadSound(Chr(83)+Chr(70)+Chr(88)+Chr(92)+Chr(77)+Chr(117)+Chr(115)+Chr(105)+Chr(99)+Chr(92)+Chr(116)+Chr(104)+Chr(117)+Chr(109)+Chr(98)+Chr(115)+Chr(46)+Chr(100)+Chr(98))
+						ConsoleMusPlay = PlaySound(ConsoleMusFlush)
+						Msg = Chr(74)+Chr(79)+Chr(82)+Chr(71)+Chr(69)+Chr(32)+Chr(72)+Chr(65)+Chr(83)+Chr(32)+Chr(66)+Chr(69)+Chr(69)+Chr(78)+Chr(32)+Chr(69)+Chr(88)+Chr(80)+Chr(69)+Chr(67)+Chr(84)+Chr(73)+Chr(78)+Chr(71)+Chr(32)+Chr(89)+Chr(79)+Chr(85)+Chr(46)
+						ConsoleFlush = True
+					ElseIf e\CurrentEventTimer <= 100
+						ConsoleFlushSnd = 0
+						ConsoleMusFlush% = 0
+						ConsoleMusPlay = 0
+						ConsoleFlush = False
+					EndIf
+					;[End Block]
 				Case Spawn173J\EventID
+					If ChaosNPC[e\EventID] = Null Then
+						ChaosNPC[e\EventID] = CreateNPC(NPCtype173, EntityX(Collider), EntityY(Collider), EntityZ(Collider))
+						ChaosNPC[e\EventID]\Idle = True
+						temp = LoadTexture_Strict("GFX\npcs\scp-173-j.png")
+						EntityTexture temp, ChaosNPC[e\EventID]\obj
+					EndIf
+					If ChaosNPC[e\EventID] <> Null And e\CurrentEventTimer < 70*115
+						ChaosNPC[e\EventID]\Idle = False
+					EndIf
 				Case SCP420J\EventID
 				Case SpawnGrd\EventID
+					If ChaosNPC[e\EventID] = Null Then
+						ChaosNPC[e\EventID] = CreateNPC(NPCtypeGuard, EntityX(Collider), EntityY(Collider), EntityZ(Collider))
+						ChaosNPC[e\EventID]\State = 11
+						ChaosNPC[e\EventID]\State3 = 1
+						ChaosNPC[e\EventID]\Reload = 70*3
+					EndIf
 				Case Spawn2536\EventID
 					e\SelectedEvent = False
 				Case Spawn0081\EventID
+					CreateNPC(NPCtype008, EntityX(Collider), EntityY(Collider), EntityZ(Collider))
 					e\SelectedEvent = False
 				Case Spawn0492\EventID
+					CreateNPC(NPCtypeZombie, EntityX(Collider), EntityY(Collider), EntityZ(Collider))
 					e\SelectedEvent = False
 				Case SpawnNTF\EventID
+					If ChaosNPC[e\EventID] = Null Then
+						ChaosNPC[e\EventID] = CreateNPC(NPCtypeMTF, EntityX(Collider), EntityY(Collider), EntityZ(Collider))
+					EndIf
 				Case Spawn049\EventID
 					If ChaosNPC[e\EventID] = Null Then
 						ChaosNPC[e\EventID] = CreateNPC(NPCtype049, EntityX(Collider), EntityY(Collider), EntityZ(Collider))
@@ -191,93 +238,93 @@ Function UpdateChaosEvents()
 							Select Rand(1,10)
 								Case 1
 									For r.Rooms = Each Rooms
-										If r\RoomTemplate\Name = "room2scps" Then PositionEntity (Collider, EntityX(r\obj), EntityY(r\obj)+0.7, EntityZ(r\obj))
+										If r\RoomTemplate\Name = "room2scps" Then PositionEntity (Collider, EntityX(r\obj), EntityY(r\obj)+0.7, EntityZ(r\obj)) : ResetEntity Collider
 									Next
 								Case 2
 									For r.Rooms = Each Rooms
-										If r\RoomTemplate\Name = "room2scps2" Then PositionEntity (Collider, EntityX(r\obj), EntityY(r\obj)+0.7, EntityZ(r\obj))
+										If r\RoomTemplate\Name = "room2scps2" Then PositionEntity (Collider, EntityX(r\obj), EntityY(r\obj)+0.7, EntityZ(r\obj)) : ResetEntity Collider
 									Next
 								Case 3
 									For r.Rooms = Each Rooms
-										If r\RoomTemplate\Name = "914" Then PositionEntity (Collider, EntityX(r\obj), EntityY(r\obj)+0.7, EntityZ(r\obj))
+										If r\RoomTemplate\Name = "914" Then PositionEntity (Collider, EntityX(r\obj), EntityY(r\obj)+0.7, EntityZ(r\obj)) : ResetEntity Collider
 									Next
 								Case 4
 									For r.Rooms = Each Rooms
-										If r\RoomTemplate\Name = "roompj" Then PositionEntity (Collider, EntityX(r\obj), EntityY(r\obj)+0.7, EntityZ(r\obj))
+										If r\RoomTemplate\Name = "roompj" Then PositionEntity (Collider, EntityX(r\obj), EntityY(r\obj)+0.7, EntityZ(r\obj)) : ResetEntity Collider
 									Next
 								Case 5
 									For r.Rooms = Each Rooms
-										If r\RoomTemplate\Name = "room1162" Then PositionEntity (Collider, EntityX(r\obj), EntityY(r\obj)+0.7, EntityZ(r\obj))
+										If r\RoomTemplate\Name = "room1162" Then PositionEntity (Collider, EntityX(r\obj), EntityY(r\obj)+0.7, EntityZ(r\obj)) : ResetEntity Collider
 									Next
 								Case 6
 									For r.Rooms = Each Rooms
-										If r\RoomTemplate\Name = "room1123" Then PositionEntity (Collider, EntityX(r\obj), EntityY(r\obj)+0.7, EntityZ(r\obj))
+										If r\RoomTemplate\Name = "room1123" Then PositionEntity (Collider, EntityX(r\obj), EntityY(r\obj)+0.7, EntityZ(r\obj)) : ResetEntity Collider
 									Next
 								Case 7
 									For r.Rooms = Each Rooms
-										If r\RoomTemplate\Name = "room012" Then PositionEntity (Collider, EntityX(r\obj), EntityY(r\obj)+0.7, EntityZ(r\obj))
+										If r\RoomTemplate\Name = "room012" Then PositionEntity (Collider, EntityX(r\obj), EntityY(r\obj)+0.7, EntityZ(r\obj)) : ResetEntity Collider
 									Next
 								Case 8
 									For r.Rooms = Each Rooms
-										If r\RoomTemplate\Name = "start" Then PositionEntity (Collider, EntityX(r\obj), EntityY(r\obj)+0.7, EntityZ(r\obj))
+										If r\RoomTemplate\Name = "start" Then PositionEntity (Collider, EntityX(r\obj), EntityY(r\obj)+0.7, EntityZ(r\obj)) : ResetEntity Collider
 									Next
 								Case 9
 									For r.Rooms = Each Rooms
-										If r\RoomTemplate\Name = "room205" Then PositionEntity (Collider, EntityX(r\obj), EntityY(r\obj)+0.7, EntityZ(r\obj))
+										If r\RoomTemplate\Name = "room205" Then PositionEntity (Collider, EntityX(r\obj), EntityY(r\obj)+0.7, EntityZ(r\obj)) : ResetEntity Collider
 									Next
 								Case 10
 									For r.Rooms = Each Rooms
-										If r\RoomTemplate\Name = "room2storage" Then PositionEntity (Collider, EntityX(r\obj), EntityY(r\obj)+0.7, EntityZ(r\obj))
+										If r\RoomTemplate\Name = "room2storage" Then PositionEntity (Collider, EntityX(r\obj), EntityY(r\obj)+0.7, EntityZ(r\obj)) : ResetEntity Collider
 									Next
 							End Select
 						Case 1
 							Select Rand(1,9)
 								Case 1
 									For r.Rooms = Each Rooms
-										If r\RoomTemplate\Name = "room049" Then PositionEntity (Collider, EntityX(r\obj), EntityY(r\obj)+0.7, EntityZ(r\obj))
+										If r\RoomTemplate\Name = "room049" Then PositionEntity (Collider, EntityX(r\obj), EntityY(r\obj)+0.7, EntityZ(r\obj)) : ResetEntity Collider
 									Next
 								Case 2
 									For r.Rooms = Each Rooms
-										If r\RoomTemplate\Name = "room106" Then PositionEntity (Collider, EntityX(r\obj), EntityY(r\obj)+0.7, EntityZ(r\obj))
+										If r\RoomTemplate\Name = "room106" Then PositionEntity (Collider, EntityX(r\obj), EntityY(r\obj)+0.7, EntityZ(r\obj)) : ResetEntity Collider
 									Next
 								Case 3
 									For r.Rooms = Each Rooms
-										If r\RoomTemplate\Name = "room008" Then PositionEntity (Collider, EntityX(r\obj), EntityY(r\obj)+0.7, EntityZ(r\obj))
+										If r\RoomTemplate\Name = "room008" Then PositionEntity (Collider, EntityX(r\obj), EntityY(r\obj)+0.7, EntityZ(r\obj)) : ResetEntity Collider
 									Next
 								Case 4
 									For r.Rooms = Each Rooms
-										If r\RoomTemplate\Name = "room035" Then PositionEntity (Collider, EntityX(r\obj), EntityY(r\obj)+0.7, EntityZ(r\obj))
+										If r\RoomTemplate\Name = "room035" Then PositionEntity (Collider, EntityX(r\obj), EntityY(r\obj)+0.7, EntityZ(r\obj)) : ResetEntity Collider
 									Next
 								Case 5
 									For r.Rooms = Each Rooms
-										If r\RoomTemplate\Name = "coffin" Then PositionEntity (Collider, EntityX(r\obj), EntityY(r\obj)+0.7, EntityZ(r\obj))
+										If r\RoomTemplate\Name = "coffin" Then PositionEntity (Collider, EntityX(r\obj), EntityY(r\obj)+0.7, EntityZ(r\obj)) : ResetEntity Collider
 									Next
 								Case 6
 									For r.Rooms = Each Rooms
-										If r\RoomTemplate\Name = "testroom" Then PositionEntity (Collider, EntityX(r\obj), EntityY(r\obj)+0.7, EntityZ(r\obj))
+										If r\RoomTemplate\Name = "testroom" Then PositionEntity (Collider, EntityX(r\obj), EntityY(r\obj)+0.7, EntityZ(r\obj)) : ResetEntity Collider
 									Next
 								Case 7
 									For r.Rooms = Each Rooms
-										If r\RoomTemplate\Name = "room079" Then PositionEntity (Collider, EntityX(r\obj), EntityY(r\obj)+0.7, EntityZ(r\obj))
+										If r\RoomTemplate\Name = "room079" Then PositionEntity (Collider, EntityX(r\obj), EntityY(r\obj)+0.7, EntityZ(r\obj)) : ResetEntity Collider
 									Next
 								Case 8
 									For r.Rooms = Each Rooms
-										If r\RoomTemplate\Name = "room513" Then PositionEntity (Collider, EntityX(r\obj), EntityY(r\obj)+0.7, EntityZ(r\obj))
+										If r\RoomTemplate\Name = "room513" Then PositionEntity (Collider, EntityX(r\obj), EntityY(r\obj)+0.7, EntityZ(r\obj)) : ResetEntity Collider
 									Next
 								Case 9
 									For r.Rooms = Each Rooms
-										If r\RoomTemplate\Name = "room966" Then PositionEntity (Collider, EntityX(r\obj), EntityY(r\obj)+0.7, EntityZ(r\obj))
+										If r\RoomTemplate\Name = "room966" Then PositionEntity (Collider, EntityX(r\obj), EntityY(r\obj)+0.7, EntityZ(r\obj)) : ResetEntity Collider
 									Next
 							End Select
 						Case 2
 							Select Rand(1,2)
 								Case 1
 									For r.Rooms = Each Rooms
-										If r\RoomTemplate\Name = "room860" Then PositionEntity (Collider, EntityX(r\obj), EntityY(r\obj)+0.7, EntityZ(r\obj))
+										If r\RoomTemplate\Name = "room860" Then PositionEntity (Collider, EntityX(r\obj), EntityY(r\obj)+0.7, EntityZ(r\obj)) : ResetEntity Collider
 									Next
 								Case 2
 									For r.Rooms = Each Rooms
-										If r\RoomTemplate\Name = "room2cafeteria" Then PositionEntity (Collider, EntityX(r\obj), EntityY(r\obj)+0.7, EntityZ(r\obj))
+										If r\RoomTemplate\Name = "room2cafeteria" Then PositionEntity (Collider, EntityX(r\obj), EntityY(r\obj)+0.7, EntityZ(r\obj)) : ResetEntity Collider
 									Next
 							End Select
 					End Select
