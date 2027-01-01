@@ -50,6 +50,9 @@ Function SaveGame(file$)
 	WriteFloat f, StaminaEffectTimer
 	
 	WriteFloat f, ChaosTimer
+	For i = 1 To ChaosEventMaxAmount
+		WriteInt f, ChaosVars[i]
+	Next
 	For ce.ChaosEvent = Each ChaosEvent
 		WriteByte f, ce\SelectedEvent
 		WriteFloat f, ce\CurrentEventTimer
@@ -546,6 +549,9 @@ Function LoadGame(file$)
 	StaminaEffectTimer = ReadFloat(f)	
 	
 	ChaosTimer = ReadFloat(f)
+	For i = 1 To ChaosEventMaxAmount
+		WriteInt f, ChaosVars[i]
+	Next
 	For ce.ChaosEvent = Each ChaosEvent
 		ce\SelectedEvent = ReadByte(f)
 		ce\CurrentEventTimer = ReadFloat(f)
@@ -1404,6 +1410,9 @@ Function LoadGameQuick(file$)
 	StaminaEffectTimer = ReadFloat(f)	
 	
 	ChaosTimer = ReadFloat(f)
+	For i = 1 To ChaosEventMaxAmount
+		WriteInt f, ChaosVars[i]
+	Next
 	For ce.ChaosEvent = Each ChaosEvent
 		ce\SelectedEvent = ReadByte(f)
 		ce\CurrentEventTimer = ReadFloat(f)

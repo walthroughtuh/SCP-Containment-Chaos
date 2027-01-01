@@ -81,7 +81,7 @@ A pretty simple mod made in SCP: CB 1.3.12.5 made by the SCP-CB Community Preser
 
 * Spawn in SCP-049 (1 in 5) (120 sec)
 
-* Spawn in SCP-966 (240 sec)
+* Spawn in a SCP-966 (240 sec)
 
 * Spawn in SCP-999 (1 in 30)
 

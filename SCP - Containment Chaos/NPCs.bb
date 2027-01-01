@@ -4,7 +4,7 @@ Const NPCtype173% = 1, NPCtypeOldMan% = 2, NPCtypeGuard% = 3, NPCtypeD% = 4
 Const NPCtype372% = 6, NPCtypeApache% = 7, NPCtypeMTF% = 8, NPCtype096 = 9
 Const NPCtype049% = 10, NPCtypeZombie% = 11, NPCtype5131% = 12, NPCtypeTentacle% = 13
 Const NPCtype860% = 14, NPCtype939% = 15, NPCtype066% = 16, NPCtypePdPlane% = 17
-Const NPCtype966% = 18, NPCtype1048a = 19, NPCtype1499% = 20, NPCtype008% = 21, NPCtypeClerk% = 22
+Const NPCtype966% = 18, NPCtype1048a = 19, NPCtype1499% = 20, NPCtype008% = 21, NPCtypeClerk% = 22, NPCtype999% = 23
 ;[End Block]
 
 Const NPCBones$ = "Data\NPCBones.ini"
@@ -616,6 +616,20 @@ Function CreateNPC.NPCs(NPCtype%, x#, y#, z#)
 			
 			n\CollRadius = 0.32
 			;[End Block]
+		Case NPCtype999
+			;[Block]
+			n\NVName = "SCP-999"
+			n\Speed = 0.9 / 100
+			
+			n\Collider = CreatePivot()
+			n\CollRadius = 0.15
+			EntityRadius(n\Collider, n\CollRadius)
+			EntityType(n\Collider, HIT_PLAYER)
+			
+			n\obj = LoadAnimMesh_Strict("GFX\npcs\scp-999.b3d")
+			temp# = 0.002
+			ScaleEntity(n\obj, temp, temp, temp)
+			;[End Block]
 	End Select
 	
 	PositionEntity(n\Collider, x, y, z, True)
@@ -730,7 +744,7 @@ Function UpdateNPCs()
 								n\PrevZ = EntityZ(n\Collider)				
 								
 								If (BlinkTimer < - 16 Or BlinkTimer > - 6) And (IsNVGBlinking=False) Then
-									If EntityInView(n\obj, Camera) Then move = False
+									If EntityInView(n\obj, Camera) And ChaosVars[wow173\EventID]<>True Then move = False
 								EndIf
 							EndIf
 							
@@ -1055,7 +1069,7 @@ Function UpdateNPCs()
 											TranslateEntity n\Collider, 0, ((EntityY(Collider) - 0.14) - EntityY(n\Collider)) * FPSFactor / 50.0, 0
 										EndIf
 										
-										n\CurrSpeed = CurveValue(n\Speed,n\CurrSpeed,10.0)
+										If ChaosVars[wow173\EventID]=True Then n\CurrSpeed = CurveValue(n\Speed / 15,n\CurrSpeed,10.0) Else n\CurrSpeed = CurveValue(n\Speed,n\CurrSpeed,10.0)
 										
 										PointEntity n\obj, Collider
 										RotateEntity n\Collider, 0, CurveAngle(EntityYaw(n\obj), EntityYaw(n\Collider), 10.0), 0
@@ -5006,6 +5020,32 @@ Function UpdateNPCs()
 				RotateEntity n\obj,0,EntityYaw(n\Collider)-180,0
 				PositionEntity n\obj,EntityX(n\Collider),EntityY(n\Collider)-0.2,EntityZ(n\Collider)
 				;[End Block]
+			Case NPCtype999
+				dist# = EntityDistance(n\Collider,Collider)
+				
+				If MeNPCSeesPlayer(n) And dist < 10
+					If n\State2<=0 Then
+						PlaySound2("SFX\SCP\999\Gurgling"+Rand(0,3)+".ogg", Camera, n\Collider, 5)
+						n\State2 = 70*Rand(5,15)
+					Else
+						n\State2 = n\State2 - FPSfactor
+					EndIf
+					PointEntity n\obj, Collider
+					RotateEntity n\Collider, 0, CurveAngle(EntityYaw(n\obj), EntityYaw(n\Collider), 20.0), 0
+					
+					AnimateNPC(n, 4, 74, n\CurrSpeed*30)
+					n\CurrSpeed = CurveValue(n\Speed*0.7, n\CurrSpeed, 20.0)
+					MoveEntity n\Collider, 0, 0, n\CurrSpeed * FPSfactor
+					For d.Doors = Each Doors
+						dist2# = EntityDistance(n\Collider,d\obj)
+						If dist2<0.5 And d\Locked<>True And d\Code="" And d\KeyCard<=0 And d\open<>True Then UseDoor(d, False)
+					Next
+				Else
+					AnimateNPC(n, 2, 3, n\CurrSpeed*30)
+				EndIf
+				
+				RotateEntity n\obj,0,EntityYaw(n\Collider)-180,0
+				PositionEntity n\obj,EntityX(n\Collider),EntityY(n\Collider)-0.2,EntityZ(n\Collider)
 		End Select
 		
 		If n\IsDead
@@ -5282,6 +5322,8 @@ Function UpdateMTFUnit(n.NPCs)
                 realType = "1048-A"
 			Case NPCtype1499
 				realType = "1499-1"
+			Case NPCtype999
+				realType = "999"
 		End Select
 		RuntimeErrorExt "Called UpdateMTFUnit on "+realType
 	EndIf
@@ -7110,6 +7152,8 @@ Function Console_NPCNameToType%(c_input$)
 			Return NPCtypeTentacle
 		Case "clerk"
 			Return NPCtypeClerk
+		Case "999", "scp999", "scp-999"
+			Return NPCtype999
 		Default
 			Return -1
 	End Select
@@ -7158,6 +7202,8 @@ Function Console_NPCTypeToName$(npcType%, plural% = False)
 			name = "SCP-035 tentacle" : hasPlural = True
 		Case NPCtypeClerk
 			name = "Clerk" : hasPlural = True
+		Case NPCtype999
+			name = "SCP-999"
 		Default
 			name = "Unknown"
 	End Select
@@ -7180,7 +7226,7 @@ Function Console_SpawnNPC(c_input$, c_state$ = "")
 		Case NPCtype008, NPCtype049, NPCtypeZombie
 			n.NPCs = CreateNPC(npcType, EntityX(Collider), EntityY(Collider) + 0.2, EntityZ(Collider))
 			n\State = 1
-		Case NPCtype066, NPCtype372, NPCtype5131, NPCType966, NPCtype1048a, NPCtype1499, NPCtypeD, NPCtypeGuard, NPCtypeMTF, NPCtypeApache, NPCtypeClerk
+		Case NPCtype066, NPCtype372, NPCtype5131, NPCType966, NPCtype1048a, NPCtype1499, NPCtypeD, NPCtypeGuard, NPCtypeMTF, NPCtypeApache, NPCtypeClerk, NPCtype999
 			n.NPCs = CreateNPC(npcType, EntityX(Collider), EntityY(Collider) + 0.2, EntityZ(Collider))
 		Case NPCType096
 			n.NPCs = CreateNPC(npcType, EntityX(Collider), EntityY(Collider) + 0.2, EntityZ(Collider))
