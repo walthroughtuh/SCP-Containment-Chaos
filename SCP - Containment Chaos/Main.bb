@@ -8433,6 +8433,7 @@ Function LoadEntities()
 	EntityBlend (NVOverlay, 2)
 	EntityFX(NVOverlay, 1)
 	EntityOrder NVOverlay, -1003
+	MoveEntity(NVOverlay, -PixelWidth, PixelHeight, 1.0)
 	HideEntity(NVOverlay)
 	NVBlink = CreateSprite(ark_blur_cam)
 	ScaleSprite(NVBlink, 1.0, Max(Float(GraphicHeight) / Float(GraphicWidth), 0.8))
@@ -8653,6 +8654,7 @@ Function LoadEntities()
 	DecalTextures(20) = LoadTexture_Strict("GFX\decal427.png", 1 + 2)
 	DecalTextures(21) = LoadTexture_Strict("GFX\smoke2.png", 1 + 2)
 	DecalTextures(22) = LoadTexture_Strict("GFX\bd\Confetti.png", 1 + 2)
+	DecalTextures(23) = LoadTexture_Strict("GFX\decal999.png", 1 + 2)
 	
 	DrawLoading(24)
 	

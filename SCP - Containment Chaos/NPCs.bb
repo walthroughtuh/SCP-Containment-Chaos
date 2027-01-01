@@ -5023,19 +5023,26 @@ Function UpdateNPCs()
 			Case NPCtype999
 				dist# = EntityDistance(n\Collider,Collider)
 				
-				If MeNPCSeesPlayer(n) And dist < 10
-					If n\State2<=0 Then
-						PlaySound2("SFX\SCP\999\Gurgling"+Rand(0,3)+".ogg", Camera, n\Collider, 5)
-						n\State2 = 70*Rand(5,15)
-					Else
-						n\State2 = n\State2 - FPSfactor
-					EndIf
+				If n\State2<=0 Then
+					PlaySound2(LoadSound_Strict("SFX\SCP\999\Gurgling"+Rand(0,3)+".ogg"), Camera, n\Collider, 5)
+					n\State2 = 70*Rand(5,15)
+				ElseIf n\State2>0
+					n\State2 = n\State2 - FPSfactor
+				EndIf
+				
+				n\State3 = n\State3 - FPSfactor
+				
+				n\BlinkTimer = 1
+				temp = MeNPCSeesPlayer(n)
+				If temp And dist < 7.5 Or n\State3>0 And Not NoTarget
+					n\State3 = 70*5
+					
 					PointEntity n\obj, Collider
 					RotateEntity n\Collider, 0, CurveAngle(EntityYaw(n\obj), EntityYaw(n\Collider), 20.0), 0
 					
-					AnimateNPC(n, 4, 74, n\CurrSpeed*30)
+					AnimateNPC(n, 4, 37, n\CurrSpeed*30)
 					n\CurrSpeed = CurveValue(n\Speed*0.7, n\CurrSpeed, 20.0)
-					MoveEntity n\Collider, 0, 0, n\CurrSpeed * FPSfactor
+					MoveEntity n\Collider, 0, 0, n\CurrSpeed * (FPSfactor*Min(dist-0.75, 4)/Min(dist, 2))
 					For d.Doors = Each Doors
 						dist2# = EntityDistance(n\Collider,d\obj)
 						If dist2<0.5 And d\Locked<>True And d\Code="" And d\KeyCard<=0 And d\open<>True Then UseDoor(d, False)
@@ -5044,8 +5051,16 @@ Function UpdateNPCs()
 					AnimateNPC(n, 2, 3, n\CurrSpeed*30)
 				EndIf
 				
-				RotateEntity n\obj,0,EntityYaw(n\Collider)-180,0
+				RotateEntity n\obj,0,EntityYaw(n\Collider)-270,0
 				PositionEntity n\obj,EntityX(n\Collider),EntityY(n\Collider)-0.2,EntityZ(n\Collider)
+				If n\State<=0 And dist<10 Then
+					LinePick(EntityX(n\obj), EntityY(n\obj), EntityZ(n\obj), 1, 1, 1)
+					de.Decals = CreateDecal(23, EntityX(n\obj), PickedY()+0.001, EntityZ(n\obj), 90, Rand(360), 0)
+					de\Size = 0.3 : EntityAlpha(de\obj, 1.0) : ScaleSprite de\obj, de\Size, de\Size : de\lifetime = 70*5
+					n\State = 70*0.5
+				ElseIf n\State>0
+					n\State = n\State - FPSfactor
+				EndIf
 		End Select
 		
 		If n\IsDead
